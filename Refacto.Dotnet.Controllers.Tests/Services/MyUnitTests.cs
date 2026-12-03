@@ -21,7 +21,7 @@ namespace Refacto.DotNet.Controllers.Tests.Services
             _mockDbContext = new Mock<AppDbContext>();
             _mockDbSet = new Mock<DbSet<Product>>();
             _ = _mockDbContext.Setup(x => x.Products).ReturnsDbSet(Array.Empty<Product>());
-            _productService = new ProductService(_mockNotificationService.Object, _mockDbContext.Object);
+            _productService = new ProductService(_mockNotificationService.Object, _mockDbContext.Object, new SystemDateTimeProvider());
         }
 
         [Fact]
