@@ -17,6 +17,7 @@ builder.Services.AddSingleton<IDateTimeProvider, SystemDateTimeProvider>();
 builder.Services.AddScoped<IProductHandler, NormalProductHandler>();
 builder.Services.AddScoped<IProductHandler, SeasonalProductHandler>();
 builder.Services.AddScoped<IProductHandler, ExpirableProductHandler>();
+builder.Services.AddScoped<IOrderProcessingService, OrderProcessingService>();
 builder.Services.AddDbContext<AppDbContext>(options =>
 {
     _ = options.UseInMemoryDatabase($"InMemoryDb");
