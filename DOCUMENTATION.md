@@ -1,5 +1,7 @@
 # merjane-refacto-dotnet — Codebase Documentation
 
+> **This document describes the original code, at baseline commit `389b304`.** The refactored structure and the known issues kept on purpose are summarised in the [README](README.md). The decisions are in [`intent/`](intent/).
+
 ## 1. What this repository is
 
 A small ASP.NET Core Web API built as a **refactoring exercise**. The code works, but it is deliberately hard to maintain. The task is to improve its structure without changing what it does.
@@ -246,7 +248,7 @@ The integration test swaps the DB for `InMemoryDbForTesting-<type>` and register
 
 | Setup | Result |
 |---|---|
-| `dotnet build` (SDK 10) | ✅ Builds, with 3 nullable warnings (CS8602) |
+| `dotnet build` (SDK 10) | ✅ Builds, with 7 nullable warnings in production code on a clean build |
 | `dotnet test` as-is | ❌ Aborted: *"You must install or update .NET"* (the net7.0 runtime is missing) |
 | `DOTNET_ROLL_FORWARD=Major dotnet test` | ⚠️ Unit test passes. The integration test fails with a 500 caused by an incompatibility between the v7 `TestServer` and the newer System.Text.Json (`PipeWriter.UnflushedBytes`). The failure is environmental, not a bug in the code. |
 | Scratch copy retargeted to `net10.0` (EF/Mvc.Testing 10.0.0, Swashbuckle 10.0.1, Moq 4.20.70, Moq.EFCore 9.0.0.10) | ✅ 2/2 tests pass |

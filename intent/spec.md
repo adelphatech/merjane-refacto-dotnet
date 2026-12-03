@@ -142,7 +142,7 @@ Tests that run against the baseline cannot inject a clock, because the original 
 - [ ] `OrdersController` contains no business rule and no reference to `AppDbContext`.
 - [ ] No `DateTime.Now` remains in production code outside the `IDateTimeProvider` implementation.
 - [ ] The product type strings appear in one place only.
-- [ ] The build has no new compiler warnings (the baseline has 3 × CS8602).
+- [ ] The build has no new compiler warnings. A clean build of the baseline has 7 in production code (2 × CS8602, 4 × CS8604, 1 × CS8629). An earlier draft said 3, from an incremental build.
 - [ ] The README lists the known issues (intent 1a–1f) and how to run the tests.
 - [ ] The work is pushed to `adelphatech/merjane-refacto-dotnet` before the timebox ends.
 

@@ -25,9 +25,10 @@ Tests, in `Refacto.Dotnet.Controllers.Tests/`. All test files use the `Refacto.D
 | Path | Change | Why |
 |---|---|---|
 | `Controllers/OrderApiTestBase.cs` | new | The existing factory, DB reset and mock setup, shared by the API tests |
-| `Controllers/ProcessOrder{Order,Normal,Seasonal,Expirable}Tests.cs` | new | Baseline tests through HTTP, one per requirement (R1–R17) |
+| `Controllers/ProcessOrder{,Normal,Seasonal,Expirable}Tests.cs` | new | Baseline tests through HTTP, one per requirement (R1–R17) |
 | `Controllers/MyControllerIntegrationTests.cs` | deleted | Replaced by the files above. Its six-product data set becomes the R3 test. |
 | `Services/MyUnitTests.cs` → `Services/ProductHandlers/*HandlerTests.cs` | replaced | Handler unit tests with a fixed clock, including the exact-boundary cases |
+| `Services/OrderProcessingServiceTests.cs` | new (added in step 5) | Unit tests for the service: not found, one save per product, unknown types. Made possible by `IOrderRepository`. |
 | `Controllers/SequentialCollectionDefinition.cs` | **unchanged** | Frozen |
 
 ## Order of work
@@ -73,5 +74,5 @@ Options considered and rejected:
 | No rules in the controller | `OrdersController` references neither `AppDbContext` nor `Product`. |
 | Clock injected | `grep -rn "DateTime.Now" Refacto.DotNet.Controllers --include=*.cs` matches only `SystemDateTimeProvider.cs`. |
 | Type strings in one place | `grep -rn '"NORMAL"\|"SEASONAL"\|"EXPIRABLE"' Refacto.DotNet.Controllers` matches only `ProductTypes.cs`. |
-| No new warnings | `dotnet build` shows at most the 3 baseline CS8602 warnings, and ideally none. |
+| No new warnings | `dotnet build` shows no more than the 7 baseline warnings, and ideally none. |
 | Delivered | `git status` is clean and `git log origin/master` shows every commit. |
